@@ -50,14 +50,14 @@
   "scripts": {
     "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --minify",
     "package": "npm run build && vsce package --no-dependencies",
-    "publish": "vsce publish --no-dependencies"
+    "publish": "vsce publish --oidc --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.20.0",
-    "typescript": "^5.4.0",
-    "@vscode/vsce": "^3.0.0"
+    "typescript": "^5.4.0"
   },
   "license": "MIT",
   "galleryBanner": {
