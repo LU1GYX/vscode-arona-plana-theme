@@ -1,30 +1,71 @@
 {
-  "name": "shittim-chest-theme",
-  "displayName": "Blue Archive Theme",
-  "description": "VSCode themes inspired by Arona and Plana from Blue Archive",
+  "name": "vscode-arona-plana-theme",
+  "displayName": "Blue Archive - Arona & Plana Theme",
+  "description": "A VSCode theme inspired by Arona and Plana from Blue Archive with backgrounds and glassmorphism UI.",
   "version": "1.0.0",
   "publisher": "LU1GYX",
-  "engines": { "vscode": "^1.70.0" },
-  "categories": ["Themes"],
-  "keywords": ["blue archive", "arona", "plana", "anime", "cyan", "glassmorphism"],
+  "author": "LU1GYX",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "blue archive",
+    "arona",
+    "plana",
+    "anime",
+    "cyan",
+    "glassmorphism",
+    "dark",
+    "light"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LU1GYX/vscode-arona-plana-theme.git"
+  },
+  "extensionDependencies": [
+    "shalldie.background"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
   "contributes": {
     "themes": [
       {
-        "label": "Arona (Light)",
+        "label": "Arona",
         "uiTheme": "vs",
-        "path": "./themes/Arona-color-theme.json"
+        "path": "./themes/arona-color-theme.json"
       },
       {
-        "label": "Plana (Dark)",
+        "label": "Plana",
         "uiTheme": "vs-dark",
-        "path": "./themes/Plana-color-theme.json"
+        "path": "./themes/plana-color-theme.json"
       }
     ]
   },
-  "icon": "icon.png",
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "package": "npm run build && vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^3.0.0"
+  },
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/LU1GYX/shittim-chest-theme"
-  }
+  "galleryBanner": {
+    "color": "#0A0A0E",
+    "theme": "dark"
+  },
+  "bugs": {
+    "url": "https://github.com/LU1GYX/vscode-arona-plana-theme/issues"
+  },
+  "homepage": "https://github.com/LU1GYX/vscode-arona-plana-theme#readme"
 }
